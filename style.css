@@ -1,0 +1,274 @@
+/* ============ Variables : change les couleurs ici ============ */
+:root {
+  --neige: #f7f9fc;
+  --encre: #172a4a;
+  --rouge: #d7263d;
+  --sapin: #1f5e4b;
+  --or: #f4b942;
+  --gris: #5b6b86;
+  --titre: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --texte: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--neige);
+  color: var(--encre);
+  font: 1.125rem/1.6 var(--texte);
+}
+img, video { max-width: 100%; display: block; }
+a { color: var(--rouge); }
+a:focus-visible, button:focus-visible, summary:focus-visible {
+  outline: 3px solid var(--or);
+  outline-offset: 3px;
+}
+h1, h2, h3 { font-family: var(--titre); line-height: 1.1; margin: 0 0 .5em; }
+h1 { font-size: clamp(2.4rem, 7vw, 4.6rem); font-weight: 800; letter-spacing: -.02em; }
+h2 { font-size: clamp(1.7rem, 4vw, 2.4rem); }
+p { max-width: 62ch; }
+
+/* ============ Navigation ============ */
+.menu {
+  display: flex; flex-wrap: wrap; gap: .25rem 1.5rem;
+  align-items: center; justify-content: space-between;
+  padding: 1rem clamp(1rem, 4vw, 3rem);
+  background: var(--encre); color: var(--neige);
+}
+.menu .logo { font: 800 1.25rem var(--titre); color: var(--neige); text-decoration: none; }
+.menu ul { list-style: none; display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin: 0; padding: 0; }
+.menu a { color: var(--neige); text-decoration: none; }
+.menu a:hover, .menu a[aria-current="page"] { color: var(--or); }
+.menu .bientot { color: #8fa0bf; cursor: default; }
+
+/* ============ Page d'accueil : guirlande de dessins ============ */
+.hero { padding: clamp(2rem, 6vw, 4.5rem) clamp(1rem, 4vw, 3rem) 1rem; max-width: 1200px; margin: 0 auto; }
+.hero p { font-size: 1.3rem; color: var(--gris); }
+
+.guirlande {
+  position: relative;
+  display: flex; gap: clamp(.75rem, 3vw, 2rem); justify-content: center;
+  padding: 2.5rem clamp(1rem, 4vw, 3rem) 1rem;
+  max-width: 1200px; margin: 0 auto;
+}
+.guirlande::before { /* la ficelle */
+  content: ""; position: absolute; left: 0; right: 0; top: 1.6rem;
+  border-top: 3px solid var(--sapin);
+}
+.cadre {
+  position: relative; flex: 1 1 0; max-width: 240px;
+  background: #fff; padding: .6rem .6rem 1rem;
+  box-shadow: 0 6px 18px rgba(23, 42, 74, .18);
+  text-decoration: none; color: var(--encre);
+  transform-origin: top center;
+  transition: transform .2s;
+}
+.cadre:nth-child(odd)  { transform: rotate(-2.5deg); }
+.cadre:nth-child(even) { transform: rotate(2deg); margin-top: 1rem; }
+.cadre:hover, .cadre:focus-visible { transform: rotate(0) scale(1.04); }
+.cadre::before { /* la pince à linge */
+  content: ""; position: absolute; top: -1.35rem; left: calc(50% - 7px);
+  width: 14px; height: 30px; border-radius: 3px; background: var(--rouge);
+  box-shadow: 0 2px 4px rgba(0,0,0,.25);
+}
+.cadre img { aspect-ratio: 4 / 5; width: 100%; object-fit: cover; }
+.cadre span { display: block; margin-top: .5rem; font: 700 1rem var(--titre); }
+
+/* ============ Sections ============ */
+main { padding: 0 clamp(1rem, 4vw, 3rem) 4rem; max-width: 1200px; margin: 0 auto; }
+section { margin-top: 3.5rem; }
+
+.rubriques { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; }
+.rubrique {
+  display: block; padding: 1.5rem; border-radius: 6px; text-decoration: none;
+  color: #fff; background: var(--sapin);
+}
+.rubrique:nth-child(2) { background: var(--rouge); }
+.rubrique:nth-child(3) { background: var(--encre); }
+.rubrique:nth-child(4) { background: #9a6a00; }
+.rubrique h3 { margin-bottom: .25rem; }
+.rubrique p { margin: 0; font-size: 1rem; }
+.rubrique.bientot { opacity: .75; }
+
+/* ============ Galerie de dessins (cartes) ============ */
+.galerie { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1.5rem; }
+.carte a { display: block; text-decoration: none; color: var(--encre); }
+.carte img { aspect-ratio: 4 / 5; width: 100%; object-fit: cover; border-radius: 4px; }
+.carte h3 { margin: .6rem 0 0; font-size: 1.2rem; }
+.carte p { margin: 0; color: var(--gris); font-size: 1rem; }
+.carte a:hover h3 { color: var(--rouge); }
+
+/* ============ Page d'un dessin ============ */
+.oeuvre { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 2.5rem; align-items: start; margin-top: 2.5rem; }
+.oeuvre img { width: 100%; border-radius: 4px; box-shadow: 0 8px 24px rgba(23,42,74,.2); }
+.oeuvre dl { margin: 1.5rem 0 0; display: grid; grid-template-columns: auto 1fr; gap: .4rem 1rem; }
+.oeuvre dt { font-weight: 700; }
+.oeuvre dd { margin: 0; color: var(--gris); }
+.navigation-oeuvres { display: flex; justify-content: space-between; margin-top: 2.5rem; }
+@media (max-width: 760px) { .oeuvre { grid-template-columns: 1fr; } }
+
+/* ============ Vidéos / interviews ============ */
+.video { margin: 1rem 0 0; }
+.video video, .video iframe {
+  width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 6px; background: var(--encre);
+}
+.video figcaption { margin-top: .5rem; color: var(--gris); font-size: 1rem; }
+.interviews { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 2rem; }
+
+/* ============ Pied de page ============ */
+footer { padding: 2rem clamp(1rem, 4vw, 3rem); background: var(--encre); color: #c9d3e6; font-size: 1rem; }
+
+@media (max-width: 640px) {
+  .guirlande { flex-wrap: wrap; justify-content: center; }
+  .cadre { flex: 0 1 42%; }
+  .guirlande::before { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .cadre { transition: none; }
+}
+
+/* ============ Quiz ============ */
+.quiz { max-width: 720px; margin-top: 1.5rem; }
+.quiz-progression { color: var(--gris); font-size: 1rem; margin: 0 0 .5rem; }
+.quiz-question { font: 800 clamp(1.4rem, 3.5vw, 1.9rem)/1.2 var(--titre); margin: 0 0 1.25rem; }
+.quiz-choix { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
+.quiz-choix button {
+  width: 100%; text-align: left; cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: .9rem 1.1rem; font: inherit; color: var(--encre);
+  background: #fff; border: 2px solid #c9d3e6; border-radius: 8px;
+}
+.quiz-choix button:hover:not(:disabled) { border-color: var(--encre); }
+.quiz-choix button:disabled { cursor: default; }
+.quiz-choix button.juste { background: #d9f2e3; border-color: #1c8a4f; font-weight: 700; }
+.quiz-choix button.faux  { background: #fbe0e3; border-color: var(--rouge); }
+.quiz-choix button .icone { font-weight: 800; }
+.quiz-explication { margin: 1rem 0 0; padding: .75rem 1rem; background: #fff; border-left: 4px solid var(--or); }
+.quiz-bouton {
+  margin-top: 1.5rem; padding: .7rem 1.4rem; font: 700 1rem var(--texte);
+  color: #fff; background: var(--rouge); border: 0; border-radius: 6px; cursor: pointer;
+}
+.quiz-bouton:hover { background: #b81f33; }
+.quiz-score { font: 800 clamp(2rem, 6vw, 3rem) var(--titre); margin: 0 0 .5rem; }
+[hidden] { display: none !important; }
+
+/* ============ Mobile d'abord (QR code → téléphone) ============ */
+body { overflow-wrap: break-word; -webkit-text-size-adjust: 100%; }
+
+/* zones de toucher confortables (≥ 44 px) */
+.menu a { display: inline-block; padding: .55rem 0; }
+.menu .bientot { display: inline-block; padding: .55rem 0; }
+.navigation-oeuvres { flex-wrap: wrap; gap: .25rem 1.5rem; }
+.navigation-oeuvres a { display: inline-block; padding: .55rem 0; }
+.quiz-choix button { min-height: 52px; font-size: 1.05rem; }
+.quiz-bouton { min-height: 48px; width: 100%; }
+@media (min-width: 560px) { .quiz-bouton { width: auto; } }
+
+@media (max-width: 640px) {
+  body { font-size: 1.05rem; }
+  .menu { gap: .25rem 1rem; padding-top: .75rem; padding-bottom: .75rem; }
+  .menu ul { gap: 0 1.1rem; }
+  .hero p { font-size: 1.1rem; }
+  .guirlande { gap: 1rem .75rem; padding-top: 2rem; }
+  .cadre { flex: 0 1 calc(50% - .5rem); }
+  .cadre:nth-child(even) { margin-top: 0; }
+  section { margin-top: 2.5rem; }
+  .galerie { grid-template-columns: 1fr; gap: 1.5rem; }
+  .carte h3 { font-size: 1.05rem; }
+  .carte p { font-size: .95rem; }
+  .oeuvre { margin-top: 1.5rem; gap: 1.5rem; }
+}
+
+/* encoche des téléphones en paysage */
+.menu, footer { padding-left: max(clamp(1rem, 4vw, 3rem), env(safe-area-inset-left)); padding-right: max(clamp(1rem, 4vw, 3rem), env(safe-area-inset-right)); }
+
+/* ============ Page « Histoire » (texte en 7 jours) ============ */
+.histoire { max-width: 680px; }
+.histoire .intro { font-size: 1.2rem; color: var(--gris); }
+.sommaire { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; margin: 1.5rem 0 0; padding: 0; }
+.sommaire a {
+  display: inline-block; min-width: 44px; min-height: 44px; padding: .55rem .9rem;
+  text-align: center; text-decoration: none; font-weight: 700;
+  color: var(--encre); background: #fff; border: 2px solid #c9d3e6; border-radius: 999px;
+}
+.sommaire a:hover { border-color: var(--rouge); color: var(--rouge); }
+.jour { scroll-margin-top: 1rem; padding-top: 2rem; border-top: 3px solid var(--or); margin-top: 3rem; }
+.jour h2 { margin-bottom: .75rem; }
+.jour p { max-width: 62ch; line-height: 1.7; }
+.haut-de-page { display: inline-block; margin-top: 1rem; padding: .55rem 0; }
+
+/* ============ Conclusion du quiz ============ */
+.conclusion { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 3px solid var(--or); }
+.conclusion figure { margin: 1rem 0 0; }
+.conclusion img { width: 100%; max-width: 480px; border-radius: 6px; box-shadow: 0 8px 24px rgba(23,42,74,.2); }
+.conclusion blockquote { margin: 2rem 0 0; padding: .25rem 0 .25rem 1.1rem; border-left: 4px solid var(--rouge); }
+.conclusion blockquote p { margin: 0; font-size: 1.2rem; line-height: 1.6; }
+.conclusion blockquote footer { padding: 0; margin-top: .5rem; background: none; color: var(--gris); font-weight: 700; }
+.conclusion .voeux { font: 800 1.4rem/1.3 var(--titre); margin: 1.5rem 0 .25rem; }
+.conclusion .signature { margin: 0; color: var(--gris); }
+.quiz { max-width: 720px; }
+
+main { padding-top: 1.75rem; }
+
+.rubrique:nth-child(6) { background: var(--rouge); }
+
+/* ============ Histoire : dates ============ */
+.date-jour { margin: 0 0 .25rem; font: 800 .95rem var(--titre); letter-spacing: .06em; text-transform: uppercase; color: var(--rouge); }
+.jour ol { padding-left: 1.4rem; max-width: 62ch; line-height: 1.7; }
+.jour ul { max-width: 62ch; line-height: 1.7; }
+.jour li { margin-bottom: .4rem; }
+
+/* ============ Versets : calendrier ============ */
+.calendrier { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: .7rem; max-width: 640px; }
+.calendrier button {
+  width: 100%; aspect-ratio: 1; cursor: pointer;
+  font: 800 1.5rem var(--titre); color: #fff; background: var(--sapin);
+  border: 0; border-radius: 10px;
+}
+.calendrier li:nth-child(4n+2) button { background: var(--rouge); }
+.calendrier li:nth-child(4n+3) button { background: var(--encre); }
+.calendrier li:nth-child(4n)   button { background: #9a6a00; }
+.calendrier button:hover { filter: brightness(1.15); }
+@media (min-width: 560px) { .calendrier { grid-template-columns: repeat(6, 1fr); } }
+
+.verset-du-jour { margin-top: 1.5rem; padding: 1.25rem 1.5rem; background: #fff; border-left: 6px solid var(--or); max-width: 640px; }
+.verset-texte { font: 500 1.35rem/1.4 var(--titre); margin: .25rem 0 .75rem; }
+.verset-ref { margin: 0; font-weight: 700; color: var(--gris); }
+
+dialog { border: 0; border-radius: 12px; padding: 1.5rem; width: min(92vw, 520px); color: var(--encre); background: var(--neige); }
+dialog::backdrop { background: rgba(23, 42, 74, .65); }
+.fen-boutons { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.25rem; }
+.fen-boutons .quiz-bouton { margin-top: 0; flex: 1 1 auto; width: auto; }
+.quiz-bouton.sec { background: #fff; color: var(--encre); border: 2px solid #c9d3e6; }
+.quiz-bouton.sec:hover:not(:disabled) { background: #eef2f9; }
+.quiz-bouton:disabled { opacity: .4; cursor: default; }
+
+/* ============ Recettes ============ */
+.recette { margin-top: 3rem; max-width: 640px; }
+.recette > a img { width: 100%; border-radius: 8px; box-shadow: 0 8px 24px rgba(23,42,74,.2); }
+.lien-bouton {
+  display: inline-block; min-height: 48px; padding: .7rem 1.4rem;
+  font: 700 1rem var(--texte); color: #fff; background: var(--rouge);
+  border-radius: 6px; text-decoration: none;
+}
+.lien-bouton:hover { background: #b81f33; }
+@media (max-width: 559px) { .lien-bouton { display: block; text-align: center; } }
+details { margin-top: 1rem; background: #fff; border: 2px solid #c9d3e6; border-radius: 8px; padding: .25rem 1rem 1rem; }
+details summary { cursor: pointer; font-weight: 700; padding: .75rem 0; min-height: 44px; }
+details h3 { font-size: 1.2rem; margin: 1.25rem 0 .5rem; }
+details ul, details ol { padding-left: 1.3rem; margin: 0; line-height: 1.7; }
+
+/* ============ Playlist Spotify (accueil) ============ */
+.playlist iframe { display: block; width: 100%; max-width: 640px; height: 352px; border: 0; border-radius: 12px; }
+.playlist p { margin-top: .75rem; }
+
+/* ============ Auteurs ============ */
+.auteur { margin: -.25rem 0 1rem; font-weight: 700; color: var(--gris); }
+.recette .auteur { margin-top: -.25rem; }
+
+/* ============ Vidéo verticale ============ */
+.video-vertical video { width: min(100%, 400px); aspect-ratio: 9 / 16; height: auto; margin: 0 auto; display: block; object-fit: contain; }
+.video-vertical figcaption { text-align: center; }
+.playlist { margin-top: 0; }

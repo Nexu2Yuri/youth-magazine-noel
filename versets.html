@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172a4a">
+  <title>24 versets pour décembre – Noël vu par les ados</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Source+Sans+3:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="menu"><a class="logo" href="index.html">Noël vu par les ados</a><nav aria-label="Navigation principale"><ul><li><a href="dessins.html">Dessins</a></li><li><a href="interviews.html">Interviews</a></li><li><a href="histoire.html">Histoire</a></li><li><a href="versets.html" aria-current="page">Versets</a></li><li><a href="recettes.html">Recettes</a></li><li><a href="quiz.html">Quiz</a></li></ul></nav></header>
+
+  <main>
+    <h1>24 versets pour décembre</h1>
+    <p class="auteur">Par Davi</p>
+    <p>Un verset pour chaque jour jusqu'à Noël. Touche un numéro pour le lire.</p>
+
+    <!-- « Verset du jour » : visible seulement du 1er au 24 décembre -->
+    <section class="verset-du-jour" id="du-jour" hidden aria-labelledby="titre-du-jour">
+      <p class="date-jour" id="titre-du-jour"></p>
+      <p class="verset-texte" id="du-jour-texte"></p>
+      <p class="verset-ref" id="du-jour-ref"></p>
+    </section>
+
+    <ol class="calendrier" id="calendrier" aria-label="Les 24 versets"></ol>
+
+    <dialog id="fenetre" aria-labelledby="fen-ref">
+      <p class="date-jour" id="fen-jour"></p>
+      <p class="verset-texte" id="fen-texte"></p>
+      <p class="verset-ref" id="fen-ref"></p>
+      <div class="fen-boutons">
+        <button type="button" class="quiz-bouton sec" id="fen-prec">← Précédent</button>
+        <button type="button" class="quiz-bouton sec" id="fen-suiv">Suivant →</button>
+        <button type="button" class="quiz-bouton" id="fen-fermer">Fermer</button>
+      </div>
+    </dialog>
+  </main>
+
+  <footer>Un projet réalisé avec les adolescents du groupe. Toutes les œuvres appartiennent à leurs auteurs.</footer>
+
+  <script>
+    /* ═══════════ LES 24 VERSETS (dans l'ordre : le 1er = jour 1, ...) ═══════════ */
+    const VERSETS = [
+      { ref: "Éphésiens 1 : 4", texte: "En Christ Dieu m’a choisi(e)" },
+      { ref: "Jean 15 : 9", texte: "Tout comme le Père m’a aimé, moi aussi, je vous ai aimés. Demeurez dans mon amour" },
+      { ref: "Hébreux 10 : 24", texte: "Veillons les uns sur les autres pour nous encourager mutuellement à l’amour et à la pratique du bien" },
+      { ref: "Romains 10 : 17", texte: "Ainsi la foi vient de ce qu’on entend et ce qu’on entend vient de la parole de Dieu" },
+      { ref: "Luc 24 : 15", texte: "Pendant qu’ils parlaient et discutaient, Jésus Lui-même s’approcha et fit route avec eux" },
+      { ref: "Philippiens 4 : 13", texte: "Je suis capable de tout grâce au Christ qui me rend fort" },
+      { ref: "2 Timothée 1 : 7", texte: "En effet, ce n’est pas un esprit de timidité que Dieu nous a donné mais un esprit de force, d’amour et de sagesse" },
+      { ref: "Philippiens 3 : 12", texte: "Je ne prétends pas avoir déjà atteint le but ou d’être déjà devenu parfait. Mais je poursuis ma course pour m’efforce d’en saisir le prix" },
+      { ref: "Philippiens 2 : 3", texte: "Ne faites rien par esprit de rivalité ou par désir d’une gloire sans valeur, mais avec humilité considérez les autres comme supérieurs à vous-mêmes" },
+      { ref: "Galates 4 : 6", texte: "Et parce que vous êtes ses fils, Dieu a envoyé dans votre cœur l’esprit de son fils qui crie « Abba, Père ! »" },
+      { ref: "Hébreux 10 : 23", texte: "Affirmons ce que nous espérons sans nous décourager. Oui, Dieu a fait des promesses et Il est fidèle" },
+      { ref: "Jean 6 : 35", texte: "Le pain qui donne la vie, c’est moi. Si quelqu’un vient à moi, il n’aura jamais faim. S’il croit en moi, il n’aura jamais soif" },
+      { ref: "Hébreux 3 : 7", texte: "Aujourd’hui, si vous entendez la voix de Dieu, ne fermez pas votre cœur" },
+      { ref: "Marc 7 : 37", texte: "Remplis d’étonnement, ils disaient « Il fait tout à merveille ! »" },
+      { ref: "1 Jean 1 : 5", texte: "Dieu est lumière. Il n’y a pas de ténèbres en Lui" },
+      { ref: "1 Timothée 4 : 4", texte: "Tout ce que Dieu a créé est bon et rien ne doit être rejeté, pourvu qu’on le prenne dans une attitude de reconnaissance" },
+      { ref: "Jean 12 : 15", texte: "N’aie pas peur ! Voici ton roi qui vient" },
+      { ref: "1 Corinthiens 10 : 31", texte: "Faites tout pour la gloire de Dieu" },
+      { ref: "Hébreux 13 : 16", texte: "N’oubliez pas de faire le bien et de partager ce que vous avez, voilà ce qui plaît à Dieu" },
+      { ref: "Marc 9 : 7", texte: "Une nuée vint les couvrir, et de la nuée sortit une voix : « Celui-ci est mon Fils bien-aimé : écoutez-le »" },
+      { ref: "Éphésiens 3 : 12", texte: "C’est en Christ, par la foi en Lui, que nous avons la liberté de nous approcher de Dieu avec confiance" },
+      { ref: "2 Pierre 3 : 18", texte: "Grandissez dans la grâce et la connaissance de notre Seigneur et Sauveur Jésus-Christ" },
+      { ref: "Philippiens 2 : 13", texte: "Dieu travaille en toi et il te rend capable de vouloir et de faire les actions qui lui plaisent" },
+      { ref: "Romains 10 : 12", texte: "Ils ont tous le même Seigneur qui se montre généreux pour ceux qui font appel à Lui" }
+    ];
+
+    const $ = (id) => document.getElementById(id);
+    const fen = $("fenetre");
+    let courant = 0;
+
+    // Grille de 24 numéros
+    VERSETS.forEach((v, i) => {
+      const li = document.createElement("li");
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = i + 1;
+      b.setAttribute("aria-label", "Verset du " + (i + 1) + " décembre");
+      b.addEventListener("click", () => ouvrir(i));
+      li.appendChild(b);
+      $("calendrier").appendChild(li);
+    });
+
+    function ouvrir(i) {
+      courant = i;
+      $("fen-jour").textContent = (i + 1) + " décembre";
+      $("fen-texte").textContent = "« " + VERSETS[i].texte + " »";
+      $("fen-ref").textContent = VERSETS[i].ref;
+      $("fen-prec").disabled = i === 0;
+      $("fen-suiv").disabled = i === VERSETS.length - 1;
+      if (!fen.open) fen.showModal();
+    }
+    $("fen-prec").addEventListener("click", () => ouvrir(courant - 1));
+    $("fen-suiv").addEventListener("click", () => ouvrir(courant + 1));
+    $("fen-fermer").addEventListener("click", () => fen.close());
+    // un clic en dehors de la fenêtre la ferme
+    fen.addEventListener("click", (e) => { if (e.target === fen) fen.close(); });
+
+    // Verset du jour (du 1er au 24 décembre)
+    const auj = new Date();
+    if (auj.getMonth() === 11 && auj.getDate() >= 1 && auj.getDate() <= 24) {
+      const v = VERSETS[auj.getDate() - 1];
+      $("titre-du-jour").textContent = "Verset du jour · " + auj.getDate() + " décembre";
+      $("du-jour-texte").textContent = "« " + v.texte + " »";
+      $("du-jour-ref").textContent = v.ref;
+      $("du-jour").hidden = false;
+    }
+  </script>
+</body>
+</html>

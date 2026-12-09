@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172a4a">
+  <title>Quiz – Noël vu par les ados</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Source+Sans+3:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="menu"><a class="logo" href="index.html">Noël vu par les ados</a><nav aria-label="Navigation principale"><ul><li><a href="dessins.html">Dessins</a></li><li><a href="interviews.html">Interviews</a></li><li><a href="histoire.html">Histoire</a></li><li><a href="versets.html">Versets</a></li><li><a href="recettes.html">Recettes</a></li><li><a href="quiz.html" aria-current="page">Quiz</a></li></ul></nav></header>
+
+  <main>
+    <h1>Quiz de Noël</h1>
+
+    <div class="quiz" id="quiz">
+      <!-- Une question à la fois -->
+      <div id="zone-question">
+        <p class="quiz-progression" id="progression"></p>
+        <h2 class="quiz-question" id="question" tabindex="-1"></h2>
+        <ul class="quiz-choix" id="choix"></ul>
+        <p class="quiz-explication" id="explication" hidden></p>
+        <button class="quiz-bouton" id="suivant" hidden>Question suivante</button>
+      </div>
+
+      <!-- Résultat final -->
+      <div id="zone-resultat" hidden>
+        <p class="quiz-score" id="score"></p>
+        <p id="message"></p>
+
+        <!-- ═════ CONCLUSION (s'affiche après la dernière question) ═════ -->
+        <section class="conclusion" aria-labelledby="titre-conclusion">
+          <h2 id="titre-conclusion">Dans le ciel, en ce moment, il y a un combat</h2>
+          <figure class="video">
+            <img src="images/combat.jpg" loading="lazy"
+                 alt="Dessin d'un terrain de football : le FC Péché, coaché par le Diable, affronte le FC Lumière, coaché par Dieu. Le score est de 0 à 10 pour le FC Lumière.">
+          </figure>
+          <blockquote>
+            <p>« Car un enfant nous est né, un fils nous est donné, et la domination reposera sur son épaule ; on l'appellera Admirable, Conseiller, Dieu puissant, Père éternel, Prince de la paix. »</p>
+            <footer>Ésaïe 9:6</footer>
+          </blockquote>
+          <p class="voeux">Que Dieu vous bénisse.<br>Joyeux Noël à tous !</p>
+          <p class="signature">Nicholas, Thiago et Samuel</p>
+        </section>
+
+        <button class="quiz-bouton" id="recommencer">Recommencer le quiz</button>
+      </div>
+    </div>
+  </main>
+
+  <footer>Un projet réalisé avec les adolescents du groupe. Toutes les œuvres appartiennent à leurs auteurs.</footer>
+
+  <script>
+    /* ═══════════ TES QUESTIONS ═══════════
+       Pour chaque question :
+         question    : le texte de la question
+         choix       : exactement 4 réponses
+         bonne       : la position de la bonne réponse (0 = la 1re, 1 = la 2e, 2 = la 3e, 3 = la 4e)
+         explication : (facultatif) une phrase affichée après la réponse
+       Copie un bloc { ... }, pour en ajouter une. N'oublie pas la virgule entre les blocs. */
+    const QUESTIONS = [
+      {
+        question: "Dans quelle ville Jésus est-il né ?",
+        choix: ["Nazareth", "Bethléem", "Jérusalem", "Capharnaüm"],
+        bonne: 1
+      },
+      {
+        question: "Qui était la mère de Jésus ?",
+        choix: ["Élisabeth", "Marthe", "Marie", "Marie-Madeleine"],
+        bonne: 2
+      },
+      {
+        question: "Quel était le nom du père terrestre de Jésus ?",
+        choix: ["Joseph", "Zacharie", "Abraham", "Jacob"],
+        bonne: 0
+      },
+      {
+        question: "Qui a annoncé la naissance de Jésus aux bergers ?",
+        choix: ["Un roi", "Un ange", "Un mage", "Un prêtre"],
+        bonne: 1
+      },
+      {
+        question: "Qu'est-ce qui a guidé les mages jusqu'à Jésus ?",
+        choix: ["Une lune brillante", "Un arc-en-ciel", "Une étoile brillante", "Une colonne de feu"],
+        bonne: 2
+      },
+      {
+        question: "Quels cadeaux les mages ont-ils apportés à Jésus ?",
+        choix: ["De l'argent, du pain et du vin", "De l'or, de l'encens et de la myrrhe", "De l'or, de l'argent et du bronze", "De l'huile, de l'eau et du parfum"],
+        bonne: 1
+      },
+      {
+        question: "Vrai ou faux : la Bible nous dit qu'exactement trois mages ont rendu visite à Jésus.",
+        choix: ["Vrai", "Faux"],
+        bonne: 1
+      },
+      {
+        question: "Quel ange a annoncé à Marie qu'elle allait donner naissance à Jésus ?",
+        choix: ["Michel", "Raphaël", "Gabriel", "Uriel"],
+        bonne: 2
+      },
+      {
+        question: "Pourquoi Marie et Joseph sont-ils allés à Bethléem ?",
+        choix: ["Pour rendre visite à leur famille", "Pour un recensement", "Pour assister à un mariage", "Pour fuir une famine"],
+        bonne: 1
+      },
+      {
+        question: "Que signifie le nom Emmanuel ?",
+        choix: ["Dieu est amour", "Dieu avec nous", "Prince de la paix", "Roi des rois"],
+        bonne: 1
+      },
+      {
+        question: "Quel Évangile raconte l'histoire des mages qui rendent visite à Jésus ?",
+        choix: ["Matthieu", "Marc", "Luc", "Jean"],
+        bonne: 0
+      },
+      {
+        question: "Comment s'appelait le roi qui voulait retrouver le bébé Jésus ?",
+        choix: ["Le roi David", "Le roi Salomon", "Le roi Hérode", "Le roi Saul"],
+        bonne: 2
+      },
+      {
+        question: "À quel prophète Dieu annonce-t-il que le Messie va naître à Bethléem ?",
+        choix: ["Ésaïe", "Michée", "Amos", "Habacuc"],
+        bonne: 1
+      },
+      {
+        question: "Combien de temps a duré la marche de Marie et Joseph de Nazareth à Bethléem ?",
+        choix: ["4 à 5 jours", "6 à 7 jours", "5 à 6 jours", "7 à 8 jours"],
+        bonne: 3
+      },
+      {
+        question: "Qui attendait de voir Jésus avant de mourir ?",
+        choix: ["Anne", "Siméon", "Esther", "Élisabeth"],
+        bonne: 1
+      }
+    ];
+    /* ═══════════ FIN DES QUESTIONS ═══════════ */
+
+    const $ = (id) => document.getElementById(id);
+    let courante = 0, score = 0, repondu = false;
+
+    function afficher() {
+      const q = QUESTIONS[courante];
+      repondu = false;
+      $("progression").textContent = "Question " + (courante + 1) + " sur " + QUESTIONS.length;
+      $("question").textContent = q.question;
+      $("explication").hidden = true;
+      $("suivant").hidden = true;
+      $("suivant").textContent = courante === QUESTIONS.length - 1 ? "Voir mon résultat" : "Question suivante";
+
+      const liste = $("choix");
+      liste.innerHTML = "";
+      q.choix.forEach((texte, i) => {
+        const li = document.createElement("li");
+        const bouton = document.createElement("button");
+        bouton.type = "button";
+        bouton.innerHTML = '<span></span><span class="icone" aria-hidden="true"></span>';
+        bouton.firstChild.textContent = texte;
+        bouton.addEventListener("click", () => repondre(i));
+        li.appendChild(bouton);
+        liste.appendChild(li);
+      });
+    }
+
+    function repondre(i) {
+      if (repondu) return;
+      repondu = true;
+      const q = QUESTIONS[courante];
+      const boutons = $("choix").querySelectorAll("button");
+
+      boutons.forEach((b) => (b.disabled = true));
+      // La bonne réponse passe toujours en vert
+      boutons[q.bonne].classList.add("juste");
+      boutons[q.bonne].querySelector(".icone").textContent = "✓";
+
+      if (i === q.bonne) {
+        score++;
+      } else {
+        boutons[i].classList.add("faux");
+        boutons[i].querySelector(".icone").textContent = "✗";
+      }
+
+      if (q.explication) {
+        $("explication").textContent = q.explication;
+        $("explication").hidden = false;
+      }
+      $("suivant").hidden = false;
+      $("suivant").focus();
+    }
+
+    $("suivant").addEventListener("click", () => {
+      courante++;
+      if (courante < QUESTIONS.length) {
+        afficher();
+        $("question").focus();
+      } else {
+        $("zone-question").hidden = true;
+        $("zone-resultat").hidden = false;
+        $("score").textContent = score + " / " + QUESTIONS.length;
+        const ratio = score / QUESTIONS.length;
+        $("message").textContent =
+          ratio === 1 ? "Parfait, tu es incollable sur Noël !" :
+          ratio >= 0.5 ? "Bien joué, tu connais bien Noël." :
+          "Pas mal ! Tu peux retenter ta chance.";
+        $("recommencer").focus();
+      }
+    });
+
+    $("recommencer").addEventListener("click", () => {
+      courante = 0; score = 0;
+      $("zone-resultat").hidden = true;
+      $("zone-question").hidden = false;
+      afficher();
+      $("question").focus();
+    });
+
+    afficher();
+  </script>
+</body>
+</html>

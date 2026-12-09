@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172a4a">
+  <title>Interviews – Noël vu par les ados</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Source+Sans+3:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="menu"><a class="logo" href="index.html">Noël vu par les ados</a><nav aria-label="Navigation principale"><ul><li><a href="dessins.html">Dessins</a></li><li><a href="interviews.html" aria-current="page">Interviews</a></li><li><a href="histoire.html">Histoire</a></li><li><a href="versets.html">Versets</a></li><li><a href="recettes.html">Recettes</a></li><li><a href="quiz.html">Quiz</a></li></ul></nav></header>
+  <main>
+    <section>
+      <h1>Interviews</h1>
+      <p>Les artistes racontent leur Noël et leur dessin.</p>
+
+      <div class="interviews">
+
+        <!-- ═════ OPTION A : vidéo hébergée sur ton site (utilisée pour la 1re interview) ═════
+             1. Mets le fichier dans le dossier videos/ (format .mp4, encodé en H.264)
+             2. Mets une image de couverture dans images/ (poster)
+             3. Change le nom du fichier, le titre et la légende            -->
+        <figure class="video video-vertical">
+          <video controls playsinline preload="metadata" poster="images/interview-1.jpg">
+            <source src="videos/interview-1.mp4" type="video/mp4">
+            Ton navigateur ne peut pas lire cette vidéo.
+            <a href="videos/interview-1.mp4">Télécharger la vidéo</a>
+          </video>
+          <figcaption>Interview : Lara, Melanie et Daniella</figcaption>
+        </figure>
+
+        <!-- ═════ OPTION B : vidéo hébergée sur YouTube ═════
+             1. Sur YouTube : Partager → Intégrer, ou prends l'identifiant de l'URL
+                (dans https://www.youtube.com/watch?v=AbCdEf12345 c'est  AbCdEf12345)
+             2. Remplace VIDEO_ID ci-dessous
+             Astuce : mets la vidéo en « non répertoriée » sur YouTube.      -->
+        <!-- (exemple YouTube désactivé : enlève ces marqueurs quand tu as un vrai VIDEO_ID)
+        <figure class="video">
+          <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID"
+                  title="Interview de Prénom, 16 ans"
+                  loading="lazy" allowfullscreen
+                  allow="accelerometer; encrypted-media; picture-in-picture"></iframe>
+          <figcaption>Interview de Prénom, 16 ans – à propos du cadeau.</figcaption>
+        </figure>
+        -->
+
+      </div>
+    </section>
+  </main>
+  <footer>Un projet réalisé avec les adolescents du groupe. Toutes les œuvres appartiennent à leurs auteurs.</footer>
+</body>
+</html>
